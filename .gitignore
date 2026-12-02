@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+
+# Environment / secrets
+.env
+
+# Data, models and outputs (never commit)
+data/
+artifacts/
+outputs/
+uploads/
+*.pkl
+*.joblib
+*.xlsx
+*.xls
+src/credit_risk/webapp/static/shap/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

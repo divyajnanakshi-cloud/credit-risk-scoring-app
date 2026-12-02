@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<h1>Results</h1>
+{% if not results %}
+  <div class="card"><p>No results yet. <a href="{{ url_for('creditscore') }}">Upload a file</a>.</p></div>
+{% else %}
+  {% for r in results %}
+  <div class="card">
+    <p class="muted">Applicant {{ r.row }}</p>
+    <div class="score">{{ "%.2f"|format(r.score) }}</div>
+    <p><span class="badge {{ r.risk.split()[0]|lower }}">{{ r.risk }}</span> {{ r.decision }}</p>
+    <p>{{ r.summary_text|bold }}</p>
+    {% if r.risk == "High Risk" %}<p><a href="{{ url_for('budget') }}">Open the budget tracker</a></p>{% endif %}
+    <img class="shap" src="{{ url_for('static', filename='shap/' ~ r.plot) }}" alt="SHAP waterfall plot for applicant {{ r.row }}">
+  </div>
+  {% endfor %}
+{% endif %}
+<a class="button secondary" href="{{ url_for('clear_session') }}">Clear and score new file</a>
+{% endblock %}

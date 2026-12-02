@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Score applicants{% endblock %}
+{% block content %}
+<form class="card" method="post" action="{{ url_for('predict') }}" enctype="multipart/form-data">
+  <h1>Score applicants</h1>
+  <p>Upload a <code>.csv</code> or <code>.xlsx</code> file with one applicant per row and these columns:</p>
+  <p>{% for c in required_cols %}<code>{{ c }}</code> {% endfor %}</p>
+  <input type="file" name="file" accept=".csv,.xlsx,.xls" required>
+  <button type="submit">Predict</button>
+  <p class="muted">An example file is in <code>examples/sample_applicants.csv</code>.</p>
+</form>
+{% endblock %}

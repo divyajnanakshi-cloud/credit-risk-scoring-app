@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Credit score prediction with explanations</h1>
+  <p class="muted">Upload applicant data to get a predicted credit score, a Low / Medium / High
+  risk tier and a SHAP explanation of what drove each score.</p>
+</div>
+<div class="grid">
+  <form class="card" method="post" action="{{ url_for('login') }}">
+    <h2>Log in</h2>
+    <label for="lu">Username</label><input id="lu" name="username" required>
+    <label for="lp">Password</label><input id="lp" name="password" type="password" required>
+    <button type="submit">Log in</button>
+  </form>
+  <form class="card" method="post" action="{{ url_for('signup') }}">
+    <h2>Sign up</h2>
+    <label for="su">Username</label><input id="su" name="username" required>
+    <label for="sp">Password</label><input id="sp" name="password" type="password" required>
+    <button type="submit">Create account</button>
+    <p class="muted">Demo only: accounts are not stored.</p>
+  </form>
+</div>
+{% endblock %}

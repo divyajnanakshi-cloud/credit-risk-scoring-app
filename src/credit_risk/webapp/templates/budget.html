@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Budget tracking{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Budget tracking</h1>
+  <p class="muted">Suggested challenges for moving from High Risk towards Medium or Low Risk.</p>
+  <ul>
+    <li>Reduce discretionary spending</li>
+    <li>Increase monthly savings</li>
+    <li>Pay down high-interest loans first</li>
+    <li>Make every repayment on time</li>
+    <li>Lower your credit utilisation</li>
+  </ul>
+</div>
+<div class="card">
+  <h2>Monthly budget</h2>
+  <label for="inc">Monthly income</label><input id="inc" type="number" min="0" value="0">
+  <label for="ess">Essential expenses (rent, bills, groceries)</label><input id="ess" type="number" min="0" value="0">
+  <label for="dis">Discretionary spending</label><input id="dis" type="number" min="0" value="0">
+  <label for="debt">Loan / card repayments</label><input id="debt" type="number" min="0" value="0">
+  <p id="out" class="muted"></p>
+</div>
+<script>
+  const ids = ["inc", "ess", "dis", "debt"];
+  function update() {
+    const [inc, ess, dis, debt] = ids.map(id => Number(document.getElementById(id).value) || 0);
+    const left = inc - ess - dis - debt;
+    const rate = inc > 0 ? (100 * left / inc).toFixed(1) : "0.0";
+    const dti = inc > 0 ? (100 * debt / inc).toFixed(1) : "0.0";
+    document.getElementById("out").textContent =
+      `Left to save: ${left.toFixed(0)} (${rate}% of income). Debt repayments: ${dti}% of income.`;
+  }
+  ids.forEach(id => document.getElementById(id).addEventListener("input", update));
+  update();
+</script>
+{% endblock %}
